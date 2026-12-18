@@ -24,7 +24,7 @@ class SimulationPackageTests(unittest.TestCase):
         fixture.save('hardware/environment.csv',
             'variable,table,name,field\nCOMPOSE_TEST_GPIO,gpio,button,line\nCOMPOSE_TEST_DEBOUNCE,gpio,button,debounce_us\n')
         loader = Path(__file__).resolve().parents[1] / 'targets/linux-device/runtime/hardware-csv'
-        shutil.copytree(loader,fixture.root/'sources/tools/targets/linux-device/runtime/hardware-csv')
+        shutil.copytree(loader,fixture.root/'repos/tools/targets/linux-device/runtime/hardware-csv')
         fixture.save('product.json',fixture.data)
         product = Product(fixture.root).validate()
         target = package(product,'artifacts/target')/'files/unrelated-app'
@@ -53,7 +53,7 @@ class SimulationPackageTests(unittest.TestCase):
 
     def test_simulator_preserves_app_bytes_and_resolves_only_simulation_hardware(self):
         product = Product(self.fixture.root).validate()
-        source = self.fixture.root / 'sources/app/main.py'
+        source = self.fixture.root / 'repos/app/main.py'
         before = source.read_bytes()
         output = run(product, 'sim_app')
         manifest = json.loads((output / 'artifact.json').read_text())

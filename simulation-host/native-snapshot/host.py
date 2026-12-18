@@ -135,8 +135,11 @@ def start(root):
 
 def devices(root):
     require_host()
-    _,config=settings(root);hardware=root/config['hardware']
-    runtime=root/'sources/gar-tools/targets/linux-device/runtime'
+    product,config=settings(root);hardware=root/config['hardware']
+    tools = (root / product['components']['tools']).resolve()
+    if not tools.is_relative_to(root.resolve()):
+        raise ValueError('Tools path escapes the simulation snapshot')
+    runtime = tools / 'targets/linux-device/runtime'
     sys.path.insert(0,str(runtime/'hardware-csv'))
     import virtual_gpio
     owner=json.loads((root/'.gar/owner.json').read_text())

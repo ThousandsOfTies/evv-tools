@@ -125,9 +125,9 @@ class CompositionTests(unittest.TestCase):
         self.profile["preparation"] = {"kind": "armbian-overlay", "overlay": "assets/spi.dts", "name": "generic-spi",
                                        "boot_config": "/boot/armbianEnv.txt", "resource_overlays": [
                                            {"device": "/dev/i2c-2", "overlay": "assets/i2c.dts", "name": "generic-i2c"}]}
-        self.save("sources/board/profiles/os.json", self.profile)
-        self.save("sources/board/assets/spi.dts", "/dts-v1/;")
-        self.save("sources/board/assets/i2c.dts", "/dts-v1/;")
+        self.save("repos/board/profiles/os.json", self.profile)
+        self.save("repos/board/assets/spi.dts", "/dts-v1/;")
+        self.save("repos/board/assets/i2c.dts", "/dts-v1/;")
         self.save("hardware/real/i2c.csv", "name,bus,dev,address\ncontroller,2,/dev/i2c-2,0x40\n")
         self.target_binary()
         product = Product(self.root).validate()
@@ -149,7 +149,7 @@ class CompositionTests(unittest.TestCase):
             Product(self.root).validate()
         self.data["build"].pop("environment")
         self.profile["startup"] = {"init": "systemd", "after": "systemd-udev-trigger.service", "device_wait_seconds": 15}
-        self.save("sources/board/profiles/os.json", self.profile)
+        self.save("repos/board/profiles/os.json", self.profile)
         self.data["deployment"].update(runtime_directory="generic-runtime", supplementary_groups=["i2c", "audio"])
         self.save("product.json", self.data)
         product = Product(self.root).validate()

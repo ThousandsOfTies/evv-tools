@@ -10,7 +10,7 @@ Product固有のデザインで、共通部品の姿や基本操作を覆い隠�
 
 ## 試す
 
-gar-toolsのrootで実行します。
+evv-toolsのrootで実行します。
 
 ```powershell
 python web-simulator/serve.py

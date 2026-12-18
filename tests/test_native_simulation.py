@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import platform
 from pathlib import Path
 import shutil
 import sys
@@ -18,14 +19,14 @@ from native_simulation import package
 class NativeSimulationTests(unittest.TestCase):
     def fixture(self, root):
         root = root.resolve()
-        (root / 'sources/tools').mkdir(parents=True)
-        (root / 'sources/tools/README.md').write_text('tool fixture')
+        (root / 'repos/tools').mkdir(parents=True)
+        (root / 'repos/tools/README.md').write_text('tool fixture')
         (root / 'application').mkdir()
         (root / 'application/main.c').write_text('#include <stdio.h>\nint main(void){puts("unchanged application");return 0;}\n')
         return SimpleNamespace(root=root, id='fixture-native',
             describe=lambda: {'product': 'fixture-native'}, data={
-                'components': {'tools': 'sources/tools'}, 'build': {},
-                'simulation': {'native_artifact': {'sources': ['sources/tools', 'application'],
+                'components': {'tools': 'repos/tools'}, 'build': {},
+                'simulation': {'native_artifact': {'sources': ['repos/tools', 'application'],
                     'linkage': 'static',
                     'commands': [['{cc}', 'application/main.c', '-o', '{build}/application']],
                     'outputs': ['application'], 'entrypoint': 'build/application'}}})
@@ -34,7 +35,7 @@ class NativeSimulationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             product = self.fixture(Path(directory))
             source = (product.root / 'application/main.c').read_bytes()
-            with patch.dict(os.environ, {'GAR_SIM_ARCH': 'x86_64'}):
+            with patch.dict(os.environ, {'GAR_SIM_ARCH': platform.machine()}):
                 output = package(product)
             manifest = json.loads((output / 'artifact.json').read_text())
             self.assertEqual('sim_app', manifest['artifact_kind'])
@@ -51,10 +52,11 @@ class NativeSimulationTests(unittest.TestCase):
     def test_wrong_architecture_never_replaces_existing_snapshot_staging(self):
         with tempfile.TemporaryDirectory() as directory:
             product = self.fixture(Path(directory))
-            with patch.dict(os.environ, {'GAR_SIM_ARCH': 'x86_64'}):
+            with patch.dict(os.environ, {'GAR_SIM_ARCH': platform.machine()}):
                 output = package(product)
             before = (output / 'files/vm.tar.gz').read_bytes()
-            with patch.dict(os.environ, {'GAR_SIM_ARCH': 'aarch64'}):
+            other = 'x86_64' if platform.machine() == 'aarch64' else 'aarch64'
+            with patch.dict(os.environ, {'GAR_SIM_ARCH': other}):
                 with self.assertRaisesRegex(ValueError, 'wrong architecture'):
                     package(product)
             self.assertEqual(before, (output / 'files/vm.tar.gz').read_bytes())
