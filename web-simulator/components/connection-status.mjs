@@ -1,5 +1,5 @@
 /** Generic connection status indicator. The host supplies an EventTarget source. */
-export class GarConnectionStatus extends HTMLElement {
+export class EvvConnectionStatus extends HTMLElement {
   static observedAttributes = ["label", "connected-label", "disconnected-label"];
   #source = null;
   #connectionHandler = ({ detail }) => this.render(detail);
@@ -49,5 +49,5 @@ export class GarConnectionStatus extends HTMLElement {
 }
 
 if (!customElements.get("gar-connection-status")) {
-  customElements.define("gar-connection-status", GarConnectionStatus);
+  customElements.define("gar-connection-status", EvvConnectionStatus);
 }

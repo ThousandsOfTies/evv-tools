@@ -29,7 +29,7 @@ through `/sys/dev/char` and require CUSE before a simulated motion command can
 run. Physical controllers do not pass the gate, regardless of their bus number.
 The simulator starts CUSE using the bus name already present in the common CSV.
 
-The native rotary reader accepts the process setting `GAR_GPIO_DEBOUNCE_US`.
+The native rotary reader accepts the process setting `EVV_GPIO_DEBOUNCE_US`.
 An explicit zero can disable kernel debounce for gpio-sim while preserving the
 physical debounce value in the CSV. Default physical behavior remains unchanged.
 Native I2C policy adapters can derive their legacy JSON with

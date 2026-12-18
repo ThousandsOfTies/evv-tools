@@ -1,7 +1,7 @@
 import { decodeRgb565 } from './framebuffer.mjs';
 
 /** A board-independent pixel display. Application rendering and gestures are external. */
-export class GarDisplay extends HTMLElement {
+export class EvvDisplay extends HTMLElement {
   static observedAttributes = ['width', 'height', 'brightness', 'powered', 'label'];
   constructor() {
     super();
@@ -109,4 +109,4 @@ export class GarDisplay extends HTMLElement {
     this.dispatchEvent(new CustomEvent('gar-touch', { detail: { phase, ...point }, bubbles: true, composed: true }));
   }
 }
-if (!customElements.get('gar-display')) customElements.define('gar-display', GarDisplay);
+if (!customElements.get('gar-display')) customElements.define('gar-display', EvvDisplay);

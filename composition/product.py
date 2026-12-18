@@ -112,7 +112,7 @@ class Product:
             return validate(self)
         for name, value in self.data["build"].get("environment", {}).items():
             if (not re.fullmatch(r"[A-Z][A-Z0-9_]*", name)
-                    or name in ("CC", "CXX", "GAR_TOOLS_ROOT", "GAR_BUILD_DIR")
+                    or name in ("CC", "CXX", "GAR_TOOLS_ROOT", "EVV_BUILD_DIR")
                     or not isinstance(value, str) or any(c in value for c in "\0\r\n")):
                 raise ValueError("Invalid or reserved build environment assignment")
         for group in self.data["deployment"].get("supplementary_groups", []):
@@ -208,7 +208,7 @@ class Product:
         output.mkdir(parents=True, exist_ok=True)
         env = os.environ.copy()
         env.update(self.data["build"].get("environment", {}))
-        env.update(GAR_TOOLS_ROOT=str(self.components["tools"]), GAR_BUILD_DIR=str(output))
+        env.update(GAR_TOOLS_ROOT=str(self.components["tools"]), EVV_BUILD_DIR=str(output))
         if native:
             env.update(CC=env.get("CC", "gcc"), CXX=env.get("CXX", "g++"))
         else:

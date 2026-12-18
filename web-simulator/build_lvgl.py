@@ -82,8 +82,8 @@ def build(a):
     a.cache.mkdir(parents=True, exist_ok=True)
     a.output.mkdir(parents=True, exist_ok=True)
     flags = ['-O2', *['-I' + str(path) for path in includes],
-             '-DLV_CONF_PATH=' + str(config), f'-DGAR_LV_WIDTH={a.width}',
-             f'-DGAR_LV_HEIGHT={a.height}', f'-DGAR_LV_BUFFER_ROWS={a.buffer_rows}',
+             '-DLV_CONF_PATH=' + str(config), f'-DEVV_LV_WIDTH={a.width}',
+             f'-DEVV_LV_HEIGHT={a.height}', f'-DEVV_LV_BUFFER_ROWS={a.buffer_rows}',
              '-Wno-unused-command-line-argument']
     compiler = subprocess.check_output([a.emcc, '--version'], text=True)
     headers = hashlib.sha256()

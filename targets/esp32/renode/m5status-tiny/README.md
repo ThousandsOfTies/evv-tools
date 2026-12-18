@@ -15,7 +15,7 @@ provides a repeatable first firmware execution point:
 
 The sample currently uses Renode's upstream Xtensa Zephyr hello-world ELF. Once
 an ESP32 or local Xtensa toolchain is available, replace it with a GAR-built tiny
-UART firmware that prints `GAR_RENODE_HELLO`.
+UART firmware that prints `EVV_RENODE_HELLO`.
 
 ## Pinned inputs
 

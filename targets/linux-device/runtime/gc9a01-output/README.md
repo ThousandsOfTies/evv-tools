@@ -7,7 +7,7 @@ spidev/GPIO API on physical and CUSE/gpio-sim devices.
 
 An optional reset line selects hardware reset; without a connected reset line,
 the driver sends SWRESET and waits. Both paths then execute the identical full
-`gar_gc9a01_initialize` sequence. There is no shortened simulation initializer.
+`evv_gc9a01_initialize` sequence. There is no shortened simulation initializer.
 Opened descriptors are released on initialization failure as well as shutdown.
 
 `gc9a01_init.h` provides a transport-independent C/C++ initializer for a 240x240

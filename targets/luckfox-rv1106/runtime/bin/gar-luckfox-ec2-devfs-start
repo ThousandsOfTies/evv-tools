@@ -4,26 +4,26 @@ set -euo pipefail
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 runtime_root="$(cd "$script_dir/.." && pwd)"
 
-linux_runtime_root="${GAR_LINUX_RUNTIME_ROOT:-$runtime_root/../../linux-device/runtime}"
+linux_runtime_root="${EVV_LINUX_RUNTIME_ROOT:-$runtime_root/../../linux-device/runtime}"
 run_dir="${GAR_RUNTIME_DIR:-/tmp/gar-luckfox-runtime}"
 sock_path="${GAR_HW_SIM_SOCK:-$run_dir/hw_sim.sock}"
 hardware_dir="${GAR_HARDWARE_DIR:?GAR_HARDWARE_DIR must point to the product hardware directory}"
 
-i2c_dev="${GAR_LUCKFOX_I2C_DEV:-i2c-3}"
-spi_dev="${GAR_LUCKFOX_SPI_DEV:-spidev0.0}"
-gpio_dev="${GAR_LUCKFOX_GPIO_DEV:-gpiochip0}"
-enable_i2c="${GAR_LUCKFOX_ENABLE_I2C_SIM:-0}"
+i2c_dev="${EVV_LUCKFOX_I2C_DEV:-i2c-3}"
+spi_dev="${EVV_LUCKFOX_SPI_DEV:-spidev0.0}"
+gpio_dev="${EVV_LUCKFOX_GPIO_DEV:-gpiochip0}"
+enable_i2c="${EVV_LUCKFOX_ENABLE_I2C_SIM:-0}"
 
-bridge_py="${GAR_BRIDGE_PY:-$linux_runtime_root/web-bridge/bridge.py}"
+bridge_py="${EVV_BRIDGE_PY:-$linux_runtime_root/web-bridge/bridge.py}"
 cuse_i2c_bin="${GAR_CUSE_I2C:-$linux_runtime_root/i2c-stub/cuse_i2c}"
 cuse_spi_bin="${GAR_CUSE_SPI:-$linux_runtime_root/ili9341-stub/cuse_spi_ili9341}"
 
-dc_line="${GAR_LUCKFOX_LCD_DC_LINE:-}"
+dc_line="${EVV_LUCKFOX_LCD_DC_LINE:-}"
 if [[ -z "$dc_line" && -f "$hardware_dir/gpio.csv" ]]; then
   dc_line="$(awk -F, '$1 == "lcd_dc" { print $3; exit }' "$hardware_dir/gpio.csv")"
 fi
 if [[ -z "$dc_line" ]]; then
-  echo "LCD DC line is not configured; set GAR_LUCKFOX_LCD_DC_LINE or add lcd_dc to $hardware_dir/gpio.csv"
+  echo "LCD DC line is not configured; set EVV_LUCKFOX_LCD_DC_LINE or add lcd_dc to $hardware_dir/gpio.csv"
   exit 1
 fi
 
@@ -32,7 +32,7 @@ if [[ ! "$dc_line" =~ ^[0-9]+$ ]]; then
   exit 1
 fi
 if [[ "$enable_i2c" != "0" && "$enable_i2c" != "1" ]]; then
-  echo "GAR_LUCKFOX_ENABLE_I2C_SIM must be 0 or 1"
+  echo "EVV_LUCKFOX_ENABLE_I2C_SIM must be 0 or 1"
   exit 1
 fi
 

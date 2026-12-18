@@ -54,7 +54,7 @@ def package(product):
         build.mkdir()
         tools = inside(work, product.data['components']['tools'])
         environment = {**os.environ, **product.data['build'].get('environment', {}),
-                       'GAR_TOOLS_ROOT': str(tools), 'GAR_BUILD_DIR': str(build)}
+                       'GAR_TOOLS_ROOT': str(tools), 'EVV_BUILD_DIR': str(build)}
         compiler_directory = work / '.gar-compiler'
         if settings.get('linkage') == 'static':
             compiler_directory.mkdir()

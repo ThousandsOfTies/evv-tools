@@ -1,5 +1,5 @@
 /** Schema-driven simulator inputs. Contains no device, transport, or app state. */
-export class GarSimControls extends HTMLElement {
+export class EvvSimControls extends HTMLElement {
   static observedAttributes = ["disabled", "label"];
 
   constructor() {
@@ -191,4 +191,4 @@ export class GarSimControls extends HTMLElement {
   }
 }
 
-if (!customElements.get("gar-sim-controls")) customElements.define("gar-sim-controls", GarSimControls);
+if (!customElements.get("gar-sim-controls")) customElements.define("gar-sim-controls", EvvSimControls);

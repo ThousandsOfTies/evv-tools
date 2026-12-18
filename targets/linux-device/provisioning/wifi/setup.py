@@ -94,9 +94,9 @@ class Console:
             + directory
             + "; cat > "
             + directory
-            + "/source.b64 <<'GAR_WIFI_SOURCE'\n"
+            + "/source.b64 <<'EVV_WIFI_SOURCE'\n"
             + lines
-            + "\nGAR_WIFI_SOURCE\nbase64 -d "
+            + "\nEVV_WIFI_SOURCE\nbase64 -d "
             + directory
             + "/source.b64 > "
             + directory

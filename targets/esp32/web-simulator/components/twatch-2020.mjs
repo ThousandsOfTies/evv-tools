@@ -1,7 +1,7 @@
 import { decodeRgb565 } from "./framebuffer.mjs";
 
 /** Reusable T-Watch 2020 V3 peripheral surface; application and transport agnostic. */
-export class GarTWatch2020 extends HTMLElement {
+export class EvvTWatch2020 extends HTMLElement {
   static observedAttributes = ["battery", "brightness", "powered", "charging"];
 
   constructor() {
@@ -242,4 +242,4 @@ export class GarTWatch2020 extends HTMLElement {
 }
 
 if (!customElements.get("gar-twatch-2020"))
-  customElements.define("gar-twatch-2020", GarTWatch2020);
+  customElements.define("gar-twatch-2020", EvvTWatch2020);

@@ -1,5 +1,5 @@
 /** Bounded, text-only event history, independent of event format and transport. */
-export class GarEventLog extends HTMLElement {
+export class EvvEventLog extends HTMLElement {
   static observedAttributes = ["max-entries", "label", "clear-label", "empty-label"];
 
   constructor() {
@@ -82,4 +82,4 @@ export class GarEventLog extends HTMLElement {
   }
 }
 
-if (!customElements.get("gar-event-log")) customElements.define("gar-event-log", GarEventLog);
+if (!customElements.get("gar-event-log")) customElements.define("gar-event-log", EvvEventLog);

@@ -49,7 +49,7 @@ COMPONENTS_DIR = Path(__file__).parent / "components"
 _SOURCE_WEB_COMPONENTS = Path(__file__).resolve().parents[4] / "web-simulator" / "components"
 _PACKAGED_WEB_COMPONENTS = Path(__file__).resolve().parent / "gar-components"
 WEB_COMPONENTS_DIR = Path(os.environ.get(
-    "GAR_WEB_COMPONENTS_DIR",
+    "EVV_WEB_COMPONENTS_DIR",
     str(_SOURCE_WEB_COMPONENTS if _SOURCE_WEB_COMPONENTS.is_dir()
         else _PACKAGED_WEB_COMPONENTS if _PACKAGED_WEB_COMPONENTS.is_dir()
         else Path("/usr/local/share/gar/web-simulator/components")),

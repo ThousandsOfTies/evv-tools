@@ -1,6 +1,6 @@
 import {pcm16,samples16} from './audio-pcm.mjs';
 /** Recognisable USB speakerphone; local audio only, no network or App semantics. */
-export class GarSpeakerphone extends HTMLElement{
+export class EvvSpeakerphone extends HTMLElement{
   static observedAttributes=['label','volume','device-id'];
   constructor(){
     super();this.generation=0;this.sources=new Set();this.muted=false;this.playing=false;this.active=false;
@@ -90,4 +90,4 @@ export class GarSpeakerphone extends HTMLElement{
     this.toggleAttribute('active',false);this.updateMicrophone();this.shadowRoot.querySelector('meter').value=0;this.status('停止中');this.emit('gar-audio-state',{active:false});
   }
 }
-customElements.define('gar-speakerphone',GarSpeakerphone);
+customElements.define('gar-speakerphone',EvvSpeakerphone);

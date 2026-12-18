@@ -33,13 +33,13 @@ pointing to the selected M5Stick application repository:
 ```
 
 The app repository owns the firmware entry point at `src/main.cpp`. If your
-checkout lives elsewhere, set `GAR_WOKWI_APP_SRC_DIR` before generating the
+checkout lives elsewhere, set `EVV_WOKWI_APP_SRC_DIR` before generating the
 workspace. The Wokwi workspace only swaps the linked
 library surface: real builds link the real M5Unified package, while Wokwi builds
 link `lib/M5Unified` from this template.
 
 An application can provide an optional Wokwi PlatformIO overlay through
-`GAR_WOKWI_APP_CONFIG`. It holds application-specific libraries and build flags.
+`EVV_WOKWI_APP_CONFIG`. It holds application-specific libraries and build flags.
 The shared M5Unified shim supports a simulated battery level through
 `M5STICK_BATTERY_PERCENT`:
 
@@ -61,8 +61,8 @@ that owns them.
 The workspace generator uses these variables:
 
 - Required when calling the generator directly: `GAR_WOKWI_PROJECT_DIR` and
-  `GAR_WOKWI_APP_SRC_DIR`.
-- Optional: `GAR_WOKWI_TEMPLATE_DIR` and `GAR_WOKWI_APP_CONFIG`.
+  `EVV_WOKWI_APP_SRC_DIR`.
+- Optional: `EVV_WOKWI_TEMPLATE_DIR` and `EVV_WOKWI_APP_CONFIG`.
 - `GAR_WOKWI_FIRMWARE` and `GAR_WOKWI_ELF` override the paths rendered into
   `wokwi.toml`.
 

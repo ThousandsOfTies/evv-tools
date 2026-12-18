@@ -20,7 +20,7 @@ def digest(path):
 
 def files_of(artifact):
     if (
-        artifact.get("kind") != "GAR_RUNTIME_SCRIPT_UPDATE"
+        artifact.get("kind") != "EVV_RUNTIME_SCRIPT_UPDATE"
         or artifact.get("schema_version") != 1
     ):
         raise ValueError("invalid_update_artifact")

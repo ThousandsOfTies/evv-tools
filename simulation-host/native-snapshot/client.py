@@ -37,7 +37,7 @@ def main(root=None):
     if args.action=='open':
         data=json.loads((root/'product.json').read_text(encoding='utf-8'))
         panel=next(s for s in data['simulation']['snapshot']['services'] if s['name']=='panel')
-        webbrowser.open('http://127.0.0.1:'+panel['environment']['GAR_PANEL_PORT'])
+        webbrowser.open('http://127.0.0.1:'+panel['environment']['EVV_PANEL_PORT'])
     return 0
 
 

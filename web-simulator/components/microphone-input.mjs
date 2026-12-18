@@ -1,5 +1,5 @@
 /** A generic microphone part. No App messages, endpoints or speech recognition. */
-export class GarMicrophoneInput extends HTMLElement {
+export class EvvMicrophoneInput extends HTMLElement {
   constructor(){
     super();this.attachShadow({mode:'open'}).innerHTML=`<style>:host{display:block;font:14px system-ui}section{display:flex;align-items:center;gap:12px;border:1px solid #65716b;border-radius:10px;padding:12px}.mic{font-size:30px}button{cursor:pointer}output{display:block;font-size:12px} :host([active]) .mic{color:#e53c50}</style><section><span class="mic" aria-hidden="true">🎙</span><div><b>マイク</b><output>未接続 · PCM16 / 16kHz</output></div><button type="button">マイクを準備</button></section>`;
     this.shadowRoot.querySelector('button').onclick=()=>this.stream?this.close():this.prepare();
@@ -23,4 +23,4 @@ export class GarMicrophoneInput extends HTMLElement {
   close(){this.node?.disconnect();this.source?.disconnect();for(const t of this.stream?.getTracks()??[])t.stop();this.context?.close();this.stream=this.context=this.node=this.source=undefined;this.status();}
   disconnectedCallback(){this.close();}
 }
-if(!customElements.get('gar-microphone-input'))customElements.define('gar-microphone-input',GarMicrophoneInput);
+if(!customElements.get('gar-microphone-input'))customElements.define('gar-microphone-input',EvvMicrophoneInput);

@@ -3,13 +3,13 @@ set -euo pipefail
 
 run_dir="${GAR_RUNTIME_DIR:-/tmp/gar-luckfox-runtime}"
 
-video_nr="${GAR_CAMERA_VIDEO_NR:-0}"
+video_nr="${EVV_CAMERA_VIDEO_NR:-0}"
 video_dev="/dev/video${video_nr}"
-label="${GAR_CAMERA_LABEL:-gar-luckfox-cam}"
+label="${EVV_CAMERA_LABEL:-gar-luckfox-cam}"
 width="${GAR_CAMERA_WIDTH:-1280}"
 height="${GAR_CAMERA_HEIGHT:-720}"
 fps="${GAR_CAMERA_FPS:-15}"
-source_file="${GAR_CAMERA_SOURCE:-}"
+source_file="${EVV_CAMERA_SOURCE:-}"
 
 mkdir -p "$run_dir"
 

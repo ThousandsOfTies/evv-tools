@@ -1,4 +1,4 @@
-class GarAudioCapture extends AudioWorkletProcessor{
+class EvvAudioCapture extends AudioWorkletProcessor{
   constructor(){super();this.samples=new Float32Array(2048);this.position=0;}
   process(inputs){
     const input=inputs[0]?.[0];if(!input)return true;
@@ -6,4 +6,4 @@ class GarAudioCapture extends AudioWorkletProcessor{
     return true;
   }
 }
-registerProcessor('gar-audio-capture',GarAudioCapture);
+registerProcessor('gar-audio-capture',EvvAudioCapture);

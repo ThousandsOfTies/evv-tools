@@ -1,5 +1,5 @@
 /** Physical StickC Plus2 shell. Application pixels and button meanings are external. */
-export class GarStickCPlus2 extends HTMLElement {
+export class EvvStickCPlus2 extends HTMLElement {
   static observedAttributes = ['powered', 'label', 'orientation'];
   constructor() {
     super();
@@ -114,4 +114,4 @@ export class GarStickCPlus2 extends HTMLElement {
     this.dispatchEvent(new CustomEvent('gar-button', { detail: { button, phase, durationMs }, bubbles: true, composed: true }));
   }
 }
-if (!customElements.get('gar-stickc-plus2')) customElements.define('gar-stickc-plus2', GarStickCPlus2);
+if (!customElements.get('gar-stickc-plus2')) customElements.define('gar-stickc-plus2', EvvStickCPlus2);

@@ -52,5 +52,5 @@ def check(profile, directory):
 
 
 if __name__ == "__main__":
-    profile = json.loads(Path(os.environ["GAR_BOARD_PROFILE"]).read_text())
+    profile = json.loads(Path(os.environ["EVV_BOARD_PROFILE"]).read_text())
     check(profile, os.environ["GAR_HARDWARE_DIR"])

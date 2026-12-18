@@ -49,7 +49,7 @@ public:
                 delay(150);
             }
             // Always send the full controller initialization, on every device.
-            if (gar_gc9a01_initialize(this, sendCommand, waitMilliseconds) != 0)
+            if (evv_gc9a01_initialize(this, sendCommand, waitMilliseconds) != 0)
                 throw std::runtime_error("GC9A01 initialization failed");
         } catch (...) {
             closeDevices();

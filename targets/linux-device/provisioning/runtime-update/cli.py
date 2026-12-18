@@ -20,7 +20,7 @@ def main(settings, phase):
     if phase == "build":
         artifact = {
             "schema_version": 1,
-            "kind": "GAR_RUNTIME_SCRIPT_UPDATE",
+            "kind": "EVV_RUNTIME_SCRIPT_UPDATE",
             "files": {},
             "sources": {},
         }

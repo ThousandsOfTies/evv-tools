@@ -367,11 +367,11 @@ def render_workspace(
 
 def main() -> int:
     template_dir = environment_path(
-        "GAR_WOKWI_TEMPLATE_DIR", Path(__file__).resolve().parents[1]
+        "EVV_WOKWI_TEMPLATE_DIR", Path(__file__).resolve().parents[1]
     )
     project_dir = environment_path("GAR_WOKWI_PROJECT_DIR")
-    app_src_dir = environment_path("GAR_WOKWI_APP_SRC_DIR")
-    raw_app_config = os.environ.get("GAR_WOKWI_APP_CONFIG")
+    app_src_dir = environment_path("EVV_WOKWI_APP_SRC_DIR")
+    raw_app_config = os.environ.get("EVV_WOKWI_APP_CONFIG")
     app_config_path = (
         Path(raw_app_config).expanduser().resolve() if raw_app_config else None
     )

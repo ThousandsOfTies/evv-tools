@@ -1,5 +1,5 @@
-#ifndef GAR_ROTARY_DECODER_H
-#define GAR_ROTARY_DECODER_H
+#ifndef EVV_ROTARY_DECODER_H
+#define EVV_ROTARY_DECODER_H
 
 /* A full quadrature detent starts/ends with both contacts high. Contact bounce
  * cancels itself; incomplete or diagonal transitions must not select a step. */

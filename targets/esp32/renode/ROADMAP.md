@@ -117,7 +117,7 @@ Remaining for full M2:
 
 - Replace the upstream Xtensa sample ELF with a GAR-built tiny UART firmware, or
   an ESP32 direct-load hello target if the Renode platform supports it.
-- Make the expected UART line project-owned, e.g. `GAR_RENODE_HELLO`.
+- Make the expected UART line project-owned, e.g. `EVV_RENODE_HELLO`.
 
 ### M3: ESP32 boot compatibility
 

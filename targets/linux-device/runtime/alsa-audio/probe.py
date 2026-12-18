@@ -197,9 +197,9 @@ def probe(settings):
             if "=" in part
         )
         report["liveOptions"] = {
-            "duplex": env.get("GAR_FRIEND_LIVE_DUPLEX") == "1",
-            "body": env.get("GAR_FRIEND_LIVE_BODY") == "1",
-            "initialSoftwareMute": env.get("GAR_LIVE_INITIAL_MUTED") == "1",
+            "duplex": env.get("EVV_FRIEND_LIVE_DUPLEX") == "1",
+            "body": env.get("EVV_FRIEND_LIVE_BODY") == "1",
+            "initialSoftwareMute": env.get("EVV_LIVE_INITIAL_MUTED") == "1",
         }
     except ValueError:
         report["liveOptions"] = {"error": "unavailable"}

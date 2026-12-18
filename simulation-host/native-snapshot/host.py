@@ -88,7 +88,7 @@ def deploy(root,archive,build_id,digest,product):
         (next_root/'.gar').mkdir()
         (next_root/'.gar/build-id').write_text(build_id+'\n')
         (next_root/'.gar/owner.json').write_text(json.dumps({'user':user.pw_name,'uid':user.pw_uid,'gid':user.pw_gid}))
-        (next_root/'.gar/build.env').write_text('GAR_BUILD_ID='+build_id+'\n')
+        (next_root/'.gar/build.env').write_text('EVV_BUILD_ID='+build_id+'\n')
         if (root/'.gar/private').is_dir():shutil.copytree(root/'.gar/private',next_root/'.gar/private')
         for path in [next_root,*next_root.rglob('*')]:os.chown(path,user.pw_uid,user.pw_gid)
         if root.exists():
@@ -193,7 +193,7 @@ def diagnostic(root):
         value=subprocess.run(['systemctl','show',name,'-p','MainPID','--value'],capture_output=True,text=True)
         pid=int(value.stdout.strip() or '0')
         active=subprocess.run(['systemctl','is-active','--quiet',name]).returncode==0
-        try:matches=('GAR_BUILD_ID='+expected).encode() in Path(f'/proc/{pid}/environ').read_bytes().split(b'\0')
+        try:matches=('EVV_BUILD_ID='+expected).encode() in Path(f'/proc/{pid}/environ').read_bytes().split(b'\0')
         except OSError:matches=False
         services[name]={'active':active,'pid':pid,'buildIdMatch':matches}
     try:

@@ -18,9 +18,9 @@ This template standardizes `/dev/video0` trace capture for CUSE camera design.
 
 Run on real target:
 
-GAR_TRACE_TAG=real \
-GAR_TRACE_DEV=/dev/video0 \
-GAR_TRACE_DURATION=20 \
+EVV_TRACE_TAG=real \
+EVV_TRACE_DEV=/dev/video0 \
+EVV_TRACE_DURATION=20 \
 targets/luckfox-rv1106/runtime/bin/gar-luckfox-camera-ioctl-trace \
   /path/to/app-binary --your --args
 
@@ -32,9 +32,9 @@ Result directory example:
 
 Start runtime first (devfs substitution), then run:
 
-GAR_TRACE_TAG=sim \
-GAR_TRACE_DEV=/dev/video0 \
-GAR_TRACE_DURATION=20 \
+EVV_TRACE_TAG=sim \
+EVV_TRACE_DEV=/dev/video0 \
+EVV_TRACE_DURATION=20 \
 targets/luckfox-rv1106/runtime/bin/gar-luckfox-camera-ioctl-trace \
   /path/to/app-binary --your --args
 

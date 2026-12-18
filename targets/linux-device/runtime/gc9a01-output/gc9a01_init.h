@@ -1,5 +1,5 @@
-#ifndef GAR_GC9A01_INIT_H
-#define GAR_GC9A01_INIT_H
+#ifndef EVV_GC9A01_INIT_H
+#define EVV_GC9A01_INIT_H
 #include <stddef.h>
 #include <stdint.h>
 
@@ -17,12 +17,12 @@
  * BSD license, all text here must be included in any redistribution.
  */
 
-typedef int (*gar_lcd_command)(void *context, uint8_t command, const uint8_t *data, size_t length);
-typedef void (*gar_lcd_delay)(void *context, unsigned milliseconds);
+typedef int (*evv_lcd_command)(void *context, uint8_t command, const uint8_t *data, size_t length);
+typedef void (*evv_lcd_delay)(void *context, unsigned milliseconds);
 
 /* Reset the controller before calling this. Sends RGB565, MX/BGR orientation,
  * inversion, sleep-out and display-on. No Product pixels or application state. */
-static inline int gar_gc9a01_initialize(void *context, gar_lcd_command command, gar_lcd_delay delay) {
+static inline int evv_gc9a01_initialize(void *context, evv_lcd_command command, evv_lcd_delay delay) {
     static const uint8_t sequence[] = {
         0xef,0, 0xeb,1,0x14, 0xfe,0, 0xef,0, 0xeb,1,0x14,
         0x84,1,0x40, 0x85,1,0xff, 0x86,1,0xff, 0x87,1,0xff,

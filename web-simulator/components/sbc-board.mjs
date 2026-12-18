@@ -1,5 +1,5 @@
 /** Generic single-board computer appearance. No transport or Product behavior. */
-export class GarSbcBoard extends HTMLElement {
+export class EvvSbcBoard extends HTMLElement {
   static observedAttributes = ['label', 'soc', 'memory', 'architecture', 'powered', 'readonly'];
   constructor() {
     super();
@@ -38,4 +38,4 @@ export class GarSbcBoard extends HTMLElement {
     const ports = root.querySelector('.ports'); ports.replaceChildren(...this._ports.map(label => { const span = document.createElement('span'); span.className='port'; span.textContent=label; return span; }));
   }
 }
-if (!customElements.get('gar-sbc-board')) customElements.define('gar-sbc-board',GarSbcBoard);
+if (!customElements.get('gar-sbc-board')) customElements.define('gar-sbc-board',EvvSbcBoard);

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 run_dir="${GAR_RUNTIME_DIR:-/tmp/gar-luckfox-runtime}"
-video_dev="/dev/video${GAR_CAMERA_VIDEO_NR:-0}"
+video_dev="/dev/video${EVV_CAMERA_VIDEO_NR:-0}"
 
 if [[ -f "$run_dir/camera_ffmpeg.pid" ]]; then
   read -r pid <"$run_dir/camera_ffmpeg.pid"
@@ -23,6 +23,6 @@ else
   echo "[camera-stop] feeder pid file not found"
 fi
 
-if [[ "${GAR_CAMERA_UNLOAD_MODULE:-0}" == "1" ]]; then
+if [[ "${EVV_CAMERA_UNLOAD_MODULE:-0}" == "1" ]]; then
   sudo modprobe -r v4l2loopback || true
 fi

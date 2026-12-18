@@ -18,7 +18,7 @@ through build options. Missing optional declarations preserve existing behavior.
 python3 tools/product.py describe
 python3 tools/product.py validate
 python3 tools/product.py hardware --environment simulation
-GAR_BOARD_SDK=/external/sdk python3 tools/product.py build
+EVV_BOARD_SDK=/external/sdk python3 tools/product.py build
 python3 tools/product.py package --output artifacts/a-new-release
 ```
 

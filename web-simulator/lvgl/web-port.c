@@ -3,22 +3,22 @@
 #include <stdint.h>
 #include <string.h>
 
-#ifndef GAR_LV_WIDTH
-#define GAR_LV_WIDTH 240
+#ifndef EVV_LV_WIDTH
+#define EVV_LV_WIDTH 240
 #endif
-#ifndef GAR_LV_HEIGHT
-#define GAR_LV_HEIGHT 240
+#ifndef EVV_LV_HEIGHT
+#define EVV_LV_HEIGHT 240
 #endif
-#ifndef GAR_LV_BUFFER_ROWS
-#define GAR_LV_BUFFER_ROWS 24
+#ifndef EVV_LV_BUFFER_ROWS
+#define EVV_LV_BUFFER_ROWS 24
 #endif
-#if GAR_LV_WIDTH <= 0 || GAR_LV_HEIGHT <= 0 || GAR_LV_BUFFER_ROWS <= 0
+#if EVV_LV_WIDTH <= 0 || EVV_LV_HEIGHT <= 0 || EVV_LV_BUFFER_ROWS <= 0
 #error "Display dimensions and draw buffer rows must be positive"
 #endif
-#define DRAW_ROWS ((GAR_LV_BUFFER_ROWS < GAR_LV_HEIGHT) ? GAR_LV_BUFFER_ROWS : GAR_LV_HEIGHT)
+#define DRAW_ROWS ((EVV_LV_BUFFER_ROWS < EVV_LV_HEIGHT) ? EVV_LV_BUFFER_ROWS : EVV_LV_HEIGHT)
 
-static uint8_t rgba[GAR_LV_WIDTH * GAR_LV_HEIGHT * 4];
-static lv_color_t buffer[GAR_LV_WIDTH * DRAW_ROWS];
+static uint8_t rgba[EVV_LV_WIDTH * EVV_LV_HEIGHT * 4];
+static lv_color_t buffer[EVV_LV_WIDTH * DRAW_ROWS];
 static lv_disp_buf_t display_buffer;
 static lv_indev_t* pointer;
 static lv_indev_data_t pointer_data;
@@ -28,8 +28,8 @@ static void flush(lv_disp_drv_t* display, const lv_area_t* area, lv_color_t* pix
   for (int y = area->y1; y <= area->y2; ++y) {
     for (int x = area->x1; x <= area->x2; ++x) {
       lv_color32_t colour = { .full = lv_color_to32(*pixels++) };
-      if (x < 0 || x >= GAR_LV_WIDTH || y < 0 || y >= GAR_LV_HEIGHT) continue;
-      const unsigned at = ((unsigned)y * GAR_LV_WIDTH + x) * 4;
+      if (x < 0 || x >= EVV_LV_WIDTH || y < 0 || y >= EVV_LV_HEIGHT) continue;
+      const unsigned at = ((unsigned)y * EVV_LV_WIDTH + x) * 4;
       rgba[at] = colour.ch.red; rgba[at + 1] = colour.ch.green;
       rgba[at + 2] = colour.ch.blue; rgba[at + 3] = 255;
     }
@@ -44,10 +44,10 @@ static bool read_pointer(lv_indev_drv_t* driver, lv_indev_data_t* data) {
 }
 void gar_lv_init(void) {
   lv_init();
-  lv_disp_buf_init(&display_buffer, buffer, NULL, GAR_LV_WIDTH * DRAW_ROWS);
+  lv_disp_buf_init(&display_buffer, buffer, NULL, EVV_LV_WIDTH * DRAW_ROWS);
   lv_disp_drv_t display;
   lv_disp_drv_init(&display);
-  display.hor_res = GAR_LV_WIDTH; display.ver_res = GAR_LV_HEIGHT;
+  display.hor_res = EVV_LV_WIDTH; display.ver_res = EVV_LV_HEIGHT;
   display.buffer = &display_buffer; display.flush_cb = flush;
   lv_disp_drv_register(&display);
   lv_indev_drv_t input;
@@ -71,5 +71,5 @@ void gar_lv_cancel(void) {
 }
 uint8_t* gar_lv_framebuffer(void) { return rgba; }
 unsigned gar_lv_frame(void) { return frame; }
-unsigned gar_lv_width(void) { return GAR_LV_WIDTH; }
-unsigned gar_lv_height(void) { return GAR_LV_HEIGHT; }
+unsigned gar_lv_width(void) { return EVV_LV_WIDTH; }
+unsigned gar_lv_height(void) { return EVV_LV_HEIGHT; }

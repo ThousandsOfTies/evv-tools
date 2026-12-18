@@ -55,12 +55,12 @@ class EmbeddedCompositionTests(unittest.TestCase):
         config = configparser.ConfigParser(interpolation=None)
         config.read(output / 'board.ini')
         self.assertEqual('4MB', config['board']['board_build.flash_size'])
-        board = (output / 'gar_board_config.h').read_text(encoding='utf-8')
+        board = (output / 'evv_board_config.h').read_text(encoding='utf-8')
         app = (output / 'application_config.h').read_text(encoding='utf-8')
         self.assertIn('width = 64', board)
         self.assertIn('next = 3', board)
         self.assertNotIn('Unrelated', board)
-        self.assertIn('#define GAR_APPLICATION_HEAP_BYTES 24576', app)
+        self.assertIn('#define EVV_APPLICATION_HEAP_BYTES 24576', app)
         self.assertIn('#ifdef __cplusplus', app)
         self.assertNotIn('width', app)
         stamp = (output / 'board.ini').stat().st_mtime_ns
@@ -75,8 +75,8 @@ class EmbeddedCompositionTests(unittest.TestCase):
         self.profile['resources']['display']['width'] = 80
         self.save('repos/board/profile.json', self.profile)
         output = Product(self.root).prepare()
-        self.assertIn('next = 17', (output / 'gar_board_config.h').read_text())
-        self.assertIn('width = 80', (output / 'gar_board_config.h').read_text())
+        self.assertIn('next = 17', (output / 'evv_board_config.h').read_text())
+        self.assertIn('width = 80', (output / 'evv_board_config.h').read_text())
         self.assertEqual(binding, (self.root / 'hardware/binding.json').read_bytes())
 
     def test_invalid_bindings_and_source_escapes_fail_before_generation(self):

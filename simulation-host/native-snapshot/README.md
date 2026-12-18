@@ -23,7 +23,7 @@ wrappers are not archived. The host helper itself is included in the archive's
 checksums. Private inputs are transferred separately into .gar/private, with
 0700 directory and 0600 files, and never enter an artifact.
 
-Diagnosis checks the captured file hashes, every service PID's GAR_BUILD_ID,
+Diagnosis checks the captured file hashes, every service PID's EVV_BUILD_ID,
 the health response's build ID and PID, and optional App build ID. A healthy HTTP
 server alone is insufficient. Device behavior must still be exercised through
 the retained App and drivers; health/identity checks do not prove electrical,

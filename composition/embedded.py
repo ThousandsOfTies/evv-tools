@@ -53,8 +53,8 @@ def validate(product):
     for path in data["launch"].values():
         inside(product.root, path)
     # Validate all C++ identifiers and values before writing any generated file.
-    cpp_namespace("gar_board", resources)
-    cpp_namespace("gar_application", data["application"])
+    cpp_namespace("evv_board", resources)
+    cpp_namespace("evv_application", data["application"])
     product.binding = binding
     return product
 
@@ -105,13 +105,13 @@ def prepare(product):
     sources = [inside(product.components["application"], path) for path in product.data["build"]["sources"]]
     sources.append(inside(product.components["board"], product.profile["adapter"]["source"]))
     source_includes = "\n".join('#include ' + json.dumps(path.as_posix()) for path in sources) + "\n"
-    macros = "\n".join(f"#define GAR_APPLICATION_{key.upper()} {json.dumps(value, ensure_ascii=True)}"
+    macros = "\n".join(f"#define EVV_APPLICATION_{key.upper()} {json.dumps(value, ensure_ascii=True)}"
                        for key, value in application.items() if type(value) in (int, str))
     files = {"board.ini": stream.getvalue(),
-             "gar_composed_sources.h": "// Generated from Product and board declarations.\n" + source_includes,
-             "gar_board_config.h": "#pragma once\n" + cpp_namespace("gar_board", product.profile["resources"]) + "\n",
+             "evv_composed_sources.h": "// Generated from Product and board declarations.\n" + source_includes,
+             "evv_board_config.h": "#pragma once\n" + cpp_namespace("evv_board", product.profile["resources"]) + "\n",
              "application_config.h": "#pragma once\n" + macros + "\n#ifdef __cplusplus\n" +
-             cpp_namespace("gar_application", application) + "\n#endif\n"}
+             cpp_namespace("evv_application", application) + "\n#endif\n"}
     # Windows firmware builds and Linux/WASM builds can share the checkout.
     # Absolute source includes must never overwrite the other host's paths.
     relative = ".gar/composition/" + sys.platform

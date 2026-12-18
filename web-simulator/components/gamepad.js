@@ -1,7 +1,7 @@
 import { GamepadReader, stick } from './gamepad-model.mjs';
 
 /** Portable input component. Emits gar-gamepad-input; never sends network commands. */
-export class GarGamepad extends HTMLElement {
+export class EvvGamepad extends HTMLElement {
   static observedAttributes = ['disabled', 'button-a-label', 'button-b-label', 'button-x-label', 'button-y-label'];
   reader = new GamepadReader();
   keys = new Set();
@@ -161,4 +161,4 @@ export class GarGamepad extends HTMLElement {
   }
   disconnectedCallback() { this.release(); this.abort?.abort(); cancelAnimationFrame(this.raf); }
 }
-if (!customElements.get('gar-gamepad')) customElements.define('gar-gamepad', GarGamepad);
+if (!customElements.get('gar-gamepad')) customElements.define('gar-gamepad', EvvGamepad);

@@ -140,7 +140,7 @@ class CompositionTests(unittest.TestCase):
             Product(self.root).validate()
 
     def test_declared_build_options_and_systemd_groups_are_bounded(self):
-        self.data["build"]["environment"] = {"GAR_OPTION": "1"}
+        self.data["build"]["environment"] = {"EVV_OPTION": "1"}
         self.save("product.json", self.data)
         Product(self.root).validate()
         self.data["build"]["environment"] = {"CC": "untrusted"}

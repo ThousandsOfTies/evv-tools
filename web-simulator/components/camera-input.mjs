@@ -9,7 +9,7 @@ function positiveIntegerAttribute(element, name, fallback) {
   return Number.isInteger(value) && value > 0 ? value : fallback;
 }
 
-export class GarCameraInput extends HTMLElement {
+export class EvvCameraInput extends HTMLElement {
   static observedAttributes = ["width", "height", "capture-fps", "device-fps", "endpoint", "label"];
   #socket;
   #stream;
@@ -167,4 +167,4 @@ export class GarCameraInput extends HTMLElement {
   setStatus(text) { this._status.textContent = String(text); }
 }
 
-if (!customElements.get("gar-camera-input")) customElements.define("gar-camera-input", GarCameraInput);
+if (!customElements.get("gar-camera-input")) customElements.define("gar-camera-input", EvvCameraInput);

@@ -10,7 +10,7 @@ function integerAttribute(element, name, fallback) {
   return Number.isInteger(value) ? value : fallback;
 }
 
-export class GarSg90 extends HTMLElement {
+export class EvvSg90 extends HTMLElement {
   static observedAttributes = ['controller-id', 'channel', 'min-pulse-us', 'max-pulse-us'];
   #state = emptyPca9685State();
   #controller = null;
@@ -96,4 +96,4 @@ export class GarSg90 extends HTMLElement {
   }
 }
 
-if (!customElements.get('gar-sg90')) customElements.define("gar-sg90", GarSg90);
+if (!customElements.get('gar-sg90')) customElements.define("gar-sg90", EvvSg90);

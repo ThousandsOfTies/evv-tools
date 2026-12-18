@@ -1,9 +1,9 @@
-import { GarStickCPlus2 } from './m5stickc-plus2.mjs';
+import { EvvStickCPlus2 } from './m5stickc-plus2.mjs';
 
 /** StickS3 K150 shell: two application keys; reset is not an application input.
  * Reuses the Stick family's contact/cancellation contract, not Product behavior.
  */
-export class GarStickS3 extends GarStickCPlus2 {
+export class EvvStickS3 extends EvvStickCPlus2 {
   constructor() {
     super();
     this.shadowRoot.querySelector('.c').remove();
@@ -40,4 +40,4 @@ export class GarStickS3 extends GarStickCPlus2 {
   }
   press(button,source) {if(['A','B'].includes(button))super.press(button,source);}
 }
-if(!customElements.get('gar-sticks3'))customElements.define('gar-sticks3',GarStickS3);
+if(!customElements.get('gar-sticks3'))customElements.define('gar-sticks3',EvvStickS3);

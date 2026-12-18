@@ -54,14 +54,14 @@ class Device:
 
     def build(self):
         env = os.environ.copy()
-        env["GAR_BOARD_SDK"] = str((self.root / self.machine["sdk"]).resolve())
+        env["EVV_BOARD_SDK"] = str((self.root / self.machine["sdk"]).resolve())
         cli = self.product.components["tools"] / "composition/cli.py"
         if os.name == "nt":
             def linux_path(path):
                 value = PureWindowsPath(str(Path(path).resolve()))
                 return "/mnt/" + value.drive[0].lower() + "/" + "/".join(value.parts[1:])
             self.run(["wsl", "-d", self.machine["wslDistribution"], "--exec", "env",
-                      "GAR_BOARD_SDK=" + linux_path(env["GAR_BOARD_SDK"]), "python3", linux_path(cli),
+                      "EVV_BOARD_SDK=" + linux_path(env["EVV_BOARD_SDK"]), "python3", linux_path(cli),
                       "--root", linux_path(self.root), "build"])
         else:
             subprocess.run(["python3", str(cli), "--root", str(self.root), "build"], env=env, check=True)

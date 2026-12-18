@@ -1,5 +1,5 @@
-#ifndef GAR_PCA9685_SIM_H
-#define GAR_PCA9685_SIM_H
+#ifndef EVV_PCA9685_SIM_H
+#define EVV_PCA9685_SIM_H
 
 #include <stdint.h>
 

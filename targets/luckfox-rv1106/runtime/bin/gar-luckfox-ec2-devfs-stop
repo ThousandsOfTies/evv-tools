@@ -4,9 +4,9 @@ set -euo pipefail
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 runtime_root="$(cd "$script_dir/.." && pwd)"
 run_dir="${GAR_RUNTIME_DIR:-/tmp/gar-luckfox-runtime}"
-linux_runtime_root="${GAR_LINUX_RUNTIME_ROOT:-$runtime_root/../../linux-device/runtime}"
+linux_runtime_root="${EVV_LINUX_RUNTIME_ROOT:-$runtime_root/../../linux-device/runtime}"
 
-bridge_py="${GAR_BRIDGE_PY:-$linux_runtime_root/web-bridge/bridge.py}"
+bridge_py="${EVV_BRIDGE_PY:-$linux_runtime_root/web-bridge/bridge.py}"
 cuse_i2c_bin="${GAR_CUSE_I2C:-$linux_runtime_root/i2c-stub/cuse_i2c}"
 cuse_spi_bin="${GAR_CUSE_SPI:-$linux_runtime_root/ili9341-stub/cuse_spi_ili9341}"
 

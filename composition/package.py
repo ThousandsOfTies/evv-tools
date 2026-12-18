@@ -104,10 +104,10 @@ def launch_script(product):
     binary_dir = app + "/" + product.data["build"]["directory"]
     lines = ["#!/bin/sh", "set -eu", f"cd {quote(app)}",
              f'export GAR_HARDWARE_DIR={quote(app + "/" + product.data["hardware"]["physical"])}',
-             f'export GAR_BIN_DIR={quote(binary_dir)}', f'test -x {quote(runtime)}']
+             f'export EVV_BIN_DIR={quote(binary_dir)}', f'test -x {quote(runtime)}']
     if product.profile["startup"]["init"] == "systemd":
         profile = product.board["profiles"][product.data["board_profile"]]
-        lines += [f'export GAR_BOARD_PROFILE={quote(app + "/.board/" + profile)}',
+        lines += [f'export EVV_BOARD_PROFILE={quote(app + "/.board/" + profile)}',
                   f'python3 {quote(app + "/.startup/preflight.py")}']
     lines += [f'test -x {quote(binary_dir + "/" + name)}' for name in product.data["build"]["outputs"]]
     devices = sorted({row["chip"] for row in product.gpio} | {row["dev"] for row in product.spi} | {row["dev"] for row in getattr(product, "i2c", [])})

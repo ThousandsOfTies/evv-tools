@@ -1,5 +1,5 @@
-#ifndef GAR_I2C_RDWR_PLAN_H
-#define GAR_I2C_RDWR_PLAN_H
+#ifndef EVV_I2C_RDWR_PLAN_H
+#define EVV_I2C_RDWR_PLAN_H
 
 #include <errno.h>
 #include <linux/i2c.h>
@@ -8,7 +8,7 @@
 #include <stdint.h>
 
 /* Match the limit used by Linux's i2c-dev implementation. */
-#define GAR_I2C_RDWR_MESSAGE_BYTES_MAX 8192U
+#define EVV_I2C_RDWR_MESSAGE_BYTES_MAX 8192U
 
 /*
  * CUSE flattens the requested input and output iovecs into two buffers.
@@ -43,7 +43,7 @@ static inline int i2c_rdwr_make_plan(const struct i2c_msg *msgs,
         if (msg->flags & ~I2C_M_RD) {
             return EOPNOTSUPP;
         }
-        if (msg->len > GAR_I2C_RDWR_MESSAGE_BYTES_MAX) {
+        if (msg->len > EVV_I2C_RDWR_MESSAGE_BYTES_MAX) {
             return EINVAL;
         }
         if (msg->len > 0 && !msg->buf) {

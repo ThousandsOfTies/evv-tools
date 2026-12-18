@@ -75,7 +75,7 @@ The direct launcher expects gpio-sim to have already created `/dev/gpiochip0`;
 it does not create the GPIO device. I2C simulation is intentionally off because
 the generic provider does not emulate SC3336 behavior. To run an explicit
 generic-I2C experiment, build `targets/linux-device/runtime/i2c-stub` and start
-the launcher with `GAR_LUCKFOX_ENABLE_I2C_SIM=1`.
+the launcher with `EVV_LUCKFOX_ENABLE_I2C_SIM=1`.
 
 Start device-file runtime:
 
@@ -102,7 +102,7 @@ targets/luckfox-rv1106/runtime/bin/gar-luckfox-ec2-devfs-stop
 - GPIO: use the existing gpio-sim device at `/dev/gpiochip0`.
 - SPI: expose `/dev/spidev0.0` with the ILI9341 CUSE provider
   (`cuse_spi_ili9341 -f --devname=spidev0.0`).
-- I2C: leave disabled by default. `GAR_LUCKFOX_ENABLE_I2C_SIM=1` exposes the
+- I2C: leave disabled by default. `EVV_LUCKFOX_ENABLE_I2C_SIM=1` exposes the
   generic `/dev/i2c-3` provider for explicit experiments only; it is not an
   SC3336 model.
 - Camera: CUSE virtual camera for `/dev/video0` is the target architecture
@@ -137,7 +137,7 @@ targets/luckfox-rv1106/runtime/bin/gar-luckfox-ec2-camera-stop
 Optional file-backed source:
 
 ```bash
-GAR_CAMERA_SOURCE=path/to/sample.mp4 \
+EVV_CAMERA_SOURCE=path/to/sample.mp4 \
 targets/luckfox-rv1106/runtime/bin/gar-luckfox-ec2-camera-start
 ```
 

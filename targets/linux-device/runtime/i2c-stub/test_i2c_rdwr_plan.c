@@ -45,18 +45,18 @@ static void test_multiple_buffers_are_counted_separately(void) {
 }
 
 static void test_linux_bounds_and_unsupported_flags(void) {
-    uint8_t buffer[GAR_I2C_RDWR_MESSAGE_BYTES_MAX + 1];
+    uint8_t buffer[EVV_I2C_RDWR_MESSAGE_BYTES_MAX + 1];
     struct i2c_msg msg = {
         .addr = 0x29,
         .flags = 0,
-        .len = GAR_I2C_RDWR_MESSAGE_BYTES_MAX,
+        .len = EVV_I2C_RDWR_MESSAGE_BYTES_MAX,
         .buf = buffer,
     };
     i2c_rdwr_plan_t plan;
 
     assert(i2c_rdwr_make_plan(&msg, 1, &plan) == 0);
 
-    msg.len = GAR_I2C_RDWR_MESSAGE_BYTES_MAX + 1;
+    msg.len = EVV_I2C_RDWR_MESSAGE_BYTES_MAX + 1;
     assert(i2c_rdwr_make_plan(&msg, 1, &plan) == EINVAL);
 
     msg.len = 1;

@@ -19,10 +19,10 @@ if [[ ! -x "$app_bin" ]]; then
   exit 1
 fi
 
-trace_dev="${GAR_TRACE_DEV:-/dev/video0}"
-trace_tag="${GAR_TRACE_TAG:-real}"
-out_dir="${GAR_TRACE_OUT:-/tmp/gar-camera-trace-${trace_tag}-$(date +%Y%m%d-%H%M%S)}"
-duration="${GAR_TRACE_DURATION:-}"
+trace_dev="${EVV_TRACE_DEV:-/dev/video0}"
+trace_tag="${EVV_TRACE_TAG:-real}"
+out_dir="${EVV_TRACE_OUT:-/tmp/gar-camera-trace-${trace_tag}-$(date +%Y%m%d-%H%M%S)}"
+duration="${EVV_TRACE_DURATION:-}"
 
 mkdir -p "$out_dir"
 

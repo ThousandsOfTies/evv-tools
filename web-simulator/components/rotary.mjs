@@ -1,5 +1,5 @@
 /** Board-independent rotary encoder input and counter display. */
-export class GarRotary extends HTMLElement {
+export class EvvRotary extends HTMLElement {
   static observedAttributes = ["label", "value", "press-label", "steps-per-turn", "disabled"];
   #listeners;
   #angle = 0;
@@ -136,4 +136,4 @@ export class GarRotary extends HTMLElement {
   }
 }
 
-if (!customElements.get("gar-rotary")) customElements.define("gar-rotary", GarRotary);
+if (!customElements.get("gar-rotary")) customElements.define("gar-rotary", EvvRotary);

@@ -14,11 +14,11 @@
 
 #include <string.h>
 
-static int gar_fake_handle;
-static TickType_t gar_fake_ticks;
+static int evv_fake_handle;
+static TickType_t evv_fake_ticks;
 
-static void *gar_fake_nonnull_handle(void) {
-  return &gar_fake_handle;
+static void *evv_fake_nonnull_handle(void) {
+  return &evv_fake_handle;
 }
 
 const char *esp_err_to_name(esp_err_t code) {
@@ -32,13 +32,13 @@ BaseType_t xTaskCreate(TaskFunction_t task, const char *name, uint32_t stack_dep
   (void)params;
   (void)priority;
   if (handle) {
-    *handle = gar_fake_nonnull_handle();
+    *handle = evv_fake_nonnull_handle();
   }
   return pdPASS;
 }
 
 void vTaskDelay(TickType_t ticks) {
-  gar_fake_ticks += ticks;
+  evv_fake_ticks += ticks;
 }
 
 void vTaskDelete(TaskHandle_t task) {
@@ -46,13 +46,13 @@ void vTaskDelete(TaskHandle_t task) {
 }
 
 TickType_t xTaskGetTickCount(void) {
-  return gar_fake_ticks;
+  return evv_fake_ticks;
 }
 
 QueueHandle_t xQueueCreate(UBaseType_t length, UBaseType_t item_size) {
   (void)length;
   (void)item_size;
-  return gar_fake_nonnull_handle();
+  return evv_fake_nonnull_handle();
 }
 
 BaseType_t xQueueSend(QueueHandle_t queue, const void *item, TickType_t ticks_to_wait) {
@@ -74,7 +74,7 @@ void vQueueDelete(QueueHandle_t queue) {
 }
 
 SemaphoreHandle_t xSemaphoreCreateMutex(void) {
-  return gar_fake_nonnull_handle();
+  return evv_fake_nonnull_handle();
 }
 
 BaseType_t xSemaphoreTake(SemaphoreHandle_t semaphore, TickType_t ticks_to_wait) {
@@ -93,7 +93,7 @@ void vSemaphoreDelete(SemaphoreHandle_t semaphore) {
 }
 
 EventGroupHandle_t xEventGroupCreate(void) {
-  return gar_fake_nonnull_handle();
+  return evv_fake_nonnull_handle();
 }
 
 EventBits_t xEventGroupSetBits(EventGroupHandle_t event_group, EventBits_t bits_to_set) {
@@ -125,7 +125,7 @@ TimerHandle_t xTimerCreate(const char *name, TickType_t period, BaseType_t auto_
   (void)auto_reload;
   (void)timer_id;
   (void)callback;
-  return gar_fake_nonnull_handle();
+  return evv_fake_nonnull_handle();
 }
 
 BaseType_t xTimerStart(TimerHandle_t timer, TickType_t ticks_to_wait) {
@@ -175,11 +175,11 @@ esp_err_t esp_netif_init(void) {
 }
 
 esp_netif_t *esp_netif_create_default_wifi_sta(void) {
-  return gar_fake_nonnull_handle();
+  return evv_fake_nonnull_handle();
 }
 
 esp_netif_t *esp_netif_create_default_wifi_ap(void) {
-  return gar_fake_nonnull_handle();
+  return evv_fake_nonnull_handle();
 }
 
 esp_err_t esp_wifi_init(const wifi_init_config_t *config) {
@@ -295,7 +295,7 @@ esp_err_t i2c_driver_delete(i2c_port_t i2c_num) {
 }
 
 i2c_cmd_handle_t i2c_cmd_link_create(void) {
-  return gar_fake_nonnull_handle();
+  return evv_fake_nonnull_handle();
 }
 
 void i2c_cmd_link_delete(i2c_cmd_handle_t cmd_handle) {
@@ -325,7 +325,7 @@ esp_err_t spi_bus_add_device(spi_host_device_t host_id, const spi_device_interfa
   (void)host_id;
   (void)dev_config;
   if (handle) {
-    *handle = gar_fake_nonnull_handle();
+    *handle = evv_fake_nonnull_handle();
   }
   return ESP_OK;
 }

@@ -5,7 +5,7 @@ import {
   pca9685StateFromMessage,
 } from "./servo-model.mjs";
 
-export class GarPca9685 extends HTMLElement {
+export class EvvPca9685 extends HTMLElement {
   static observedAttributes = ['device', 'address'];
   #state = emptyPca9685State();
   #transport = null;
@@ -108,4 +108,4 @@ export class GarPca9685 extends HTMLElement {
   }
 }
 
-if (!customElements.get('gar-pca9685')) customElements.define("gar-pca9685", GarPca9685);
+if (!customElements.get('gar-pca9685')) customElements.define("gar-pca9685", EvvPca9685);

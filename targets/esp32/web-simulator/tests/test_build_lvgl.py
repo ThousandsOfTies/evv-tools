@@ -47,8 +47,8 @@ class BuildLvglTests(unittest.TestCase):
         calls = self.compile(['--width', '320', '--height', '170', '--app-api', 'minimal'])
         self.assertTrue(calls)
         for command in calls:
-            self.assertIn('-DGAR_LV_WIDTH=320', command)
-            self.assertIn('-DGAR_LV_HEIGHT=170', command)
+            self.assertIn('-DEVV_LV_WIDTH=320', command)
+            self.assertIn('-DEVV_LV_HEIGHT=170', command)
             self.assertIn('-I' + str(self.lvgl), command)
         link = self.commands[-1]
         exports = json.loads(next(flag.split('=', 1)[1] for flag in link if flag.startswith('-sEXPORTED_FUNCTIONS=')))
@@ -61,8 +61,8 @@ class BuildLvglTests(unittest.TestCase):
 
     def test_defaults_keep_legacy_app_exports_and_display_size(self):
         calls = self.compile()
-        self.assertIn('-DGAR_LV_WIDTH=240', calls[0])
-        self.assertIn('-DGAR_LV_HEIGHT=240', calls[0])
+        self.assertIn('-DEVV_LV_WIDTH=240', calls[0])
+        self.assertIn('-DEVV_LV_HEIGHT=240', calls[0])
         self.assertIn('_gar_app_hardware', ' '.join(self.commands[-1]))
 
     def test_legacy_lilygo_and_optional_json_library_paths_remain_supported(self):

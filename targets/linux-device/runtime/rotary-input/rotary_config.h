@@ -1,5 +1,5 @@
-#ifndef GAR_ROTARY_CONFIG_H
-#define GAR_ROTARY_CONFIG_H
+#ifndef EVV_ROTARY_CONFIG_H
+#define EVV_ROTARY_CONFIG_H
 #include <errno.h>
 #include <linux/gpio.h>
 #include <stdint.h>

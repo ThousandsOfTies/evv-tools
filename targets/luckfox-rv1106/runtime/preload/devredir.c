@@ -19,7 +19,7 @@ static open_fn_t real_open_fn;
 static openat_fn_t real_openat_fn;
 
 static const char *dev_root(void) {
-    const char *v = getenv("GAR_DEV_ROOT");
+    const char *v = getenv("EVV_DEV_ROOT");
     if (v && v[0]) {
         return v;
     }
@@ -47,7 +47,7 @@ static const char *map_path(const char *path, char *out, size_t out_size) {
         return path;
     }
 
-    if (getenv("GAR_DEVREDIR_DEBUG")) {
+    if (getenv("EVV_DEVREDIR_DEBUG")) {
         fprintf(stderr, "[gar-devredir] %s -> %s\n", path, out);
     }
     return out;

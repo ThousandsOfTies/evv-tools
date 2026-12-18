@@ -112,7 +112,7 @@ LX6, ESP-IDF, Arduino, M5Unified, LCD, Wi-Fi, or Bluetooth compatibility.
 
 1. Add a GAR-built tiny UART firmware, or identify an ESP32 direct-load ELF that
    Renode can start.
-2. Emit a project-owned line such as `GAR_RENODE_HELLO`.
+2. Emit a project-owned line such as `EVV_RENODE_HELLO`.
 3. Use that target for ESP32 memory-map and boot experiments.
 4. Defer button, LCD, and transport models until user code is reachable.
 

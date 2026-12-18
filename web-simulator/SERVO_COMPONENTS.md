@@ -55,7 +55,7 @@ custom properties: `--gar-component-accent`, `--gar-component-border`,
 The common static server and Linux web bridge expose `/gar-components/`. Source
 checkouts resolve the common directory automatically; an installed Linux bridge
 uses a sibling `gar-components/` package, `/usr/local/share/gar/web-simulator/components`,
-or an explicit `GAR_WEB_COMPONENTS_DIR`.
+or an explicit `EVV_WEB_COMPONENTS_DIR`.
 Runtime packages must include this directory. Product builds and VM archives must
 use the same pinned evv-tools checkout as the panel.
 

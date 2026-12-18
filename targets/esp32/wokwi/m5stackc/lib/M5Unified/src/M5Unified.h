@@ -20,7 +20,7 @@
 #define M5STICK_BATTERY_PERCENT 95
 #endif
 
-namespace gar_wokwi_m5 {
+namespace evv_wokwi_m5 {
 
 constexpr int TFT_SCK_PIN = 13;
 constexpr int TFT_MOSI_PIN = 15;
@@ -187,6 +187,6 @@ class M5UnifiedShim {
   }
 };
 
-}  // namespace gar_wokwi_m5
+}  // namespace evv_wokwi_m5
 
-static gar_wokwi_m5::M5UnifiedShim M5;
+static evv_wokwi_m5::M5UnifiedShim M5;

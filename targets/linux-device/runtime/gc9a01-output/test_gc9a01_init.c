@@ -20,10 +20,10 @@ static void delay(void *context, unsigned milliseconds) {
 }
 int main(void) {
     struct capture ok = {0};
-    assert(gar_gc9a01_initialize(&ok, command, delay) == 0);
+    assert(evv_gc9a01_initialize(&ok, command, delay) == 0);
     assert(ok.display_on && ok.delays == 2 && ok.last == 0x29);
     struct capture failure = {.fail_at = 4};
-    assert(gar_gc9a01_initialize(&failure, command, delay) == -1);
+    assert(evv_gc9a01_initialize(&failure, command, delay) == -1);
     assert(failure.calls == 4 && failure.delays == 0 && !failure.display_on);
     puts("PASS: RGB565 initialization, sleep/display timing and transport failure propagation");
     return 0;
