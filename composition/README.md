@@ -190,3 +190,10 @@ explicit adapter boundary, not a claim that SDK packaging has become generic.
 Product `scripts/product-target-build.*` may remain compatibility aliases to the
 same shared entry; they must not duplicate build/export logic. Simulation hosts
 execute captured artifacts, not compiler recipes.
+
+## Windows cache paths
+
+On Windows, default embedded build caches use a short per-Product/platform path
+under `%USERPROFILE%/.cache/gar/` to keep GCC expanded commands below the process
+command-line limit. The isolated Python runtime stays inside the Product.
+`GAR_BUILD_CACHE` still overrides the location; choose a short absolute path.

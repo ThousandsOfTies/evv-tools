@@ -51,6 +51,7 @@ StickC Plus2の単体例は`--panel web-simulator/examples/stickc-parts`で起�
 | `speakerphone.mjs` / `<gar-speakerphone>` | PCのマイク・スピーカーでUSB音声機器を代替。`start()` / `stop()`、`playPcm()` / `stopPlayback()`。`label`, `device-id`, `volume`を注入し、`gar-audio-input`, `gar-audio-playback`, `gar-audio-mute`, `gar-audio-state`, `gar-audio-error`を通知。通信・Appの意味を持たない。 |
 | `audio-pcm.mjs`, `audio-capture-worklet.js` | PCM16 little-endian変換、Base64、マイク入力のAudioWorklet。 |
 | `gemini-live.mjs` / `GeminiLive` | DOM非依存のGemini Live接続。モデル・声・指示・ツールと実行adapterを注入。音声、文字起こし、割り込み、取消とツール応答を受け渡す。 |
+| `microphone-input.mjs` / `<gar-microphone-input>` | 明示的に権限を与えたPCマイク。`.active`で収録し、`gar-microphone-pcm`にPCM16 mono/16kHzを通知。送信・保存・音声認識は行わない。`examples/microphone-parts`で独立した2台を確認できる。 |
 | `pca9685.js`, `sg90.js` | 任意の接続先・アドレス・校正を渡すPWM/サーボ表示。内部DOMとCSSはShadow DOMに閉じます。 |
 | `gamepad.js` | ゲームパッド入力を通知。ロボットの動作への割当はProduct側。 |
 | `telemetry-transport.mjs` | ローカルデモと読み取り専用WebSocket telemetry。初期状態と受信データの解釈を注入。 |
