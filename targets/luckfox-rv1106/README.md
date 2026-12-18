@@ -58,7 +58,7 @@ scripts/gar target deploy
 ```
 
 The selected Product workspace owns application source, build hooks, UI,
-protocols, scenarios, and its hardware assignments. `gar-tools` provides only
+protocols, scenarios, and its hardware assignments. `evv-tools` provides only
 the reusable target definition, toolchain, provisioning/bring-up helpers, and
 low-layer runtime providers.
 

@@ -120,10 +120,10 @@ window.addEventListener('pagehide', () => ui.destroy());
 ## 現在の利用先
 
 - GarVibeRemote-TWatch2020: 共通LVGL、シナリオ選択・ハードウェア操作・ログ。Vibe認証とpayloadはProductに保持。
-- GarServoPet / GarServoPet-Lyra / GarServoPet-IMX91S: 共通PWM・サーボ・ゲームパッド・telemetry。配線・校正・動作割当はProductに保持。
+- GarServoPet / EvvServoPet-Lyra / EvvServoPet-IMX91S: 共通PWM・サーボ・ゲームパッド・telemetry。配線・校正・動作割当はProductに保持。
 - Linux Web bridge: `/gar-components/`を同じlibraryから配信。VM配布とGarStreamRx runtime artifactにも同梱。
 
-開発中の変更は各Productの`sources/gar-tools`作業ツリーにも反映しています。
+開発中の変更は各Productの`repos/tools`作業ツリーにも反映しています。
 配布時はgar-toolsを先にcommit/pushしてからProductのsubmodule参照を更新します。
 
 ## 確認

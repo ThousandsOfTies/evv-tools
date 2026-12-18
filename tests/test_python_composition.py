@@ -19,7 +19,7 @@ class PythonCompositionTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.data = {
             'schema_version': 1, 'id': 'unrelated-product',
-            'components': {'application': 'sources/app', 'tools': 'sources/tools', 'board': 'sources/board'},
+            'components': {'application': 'repos/app', 'tools': 'repos/tools', 'board': 'repos/board'},
             'board_profile': 'os',
             'hardware': {'physical': 'hardware', 'simulation': '.gar/hardware/simulation',
                          'simulation_overrides': 'hardware/overrides.csv'},
@@ -40,12 +40,12 @@ class PythonCompositionTests(unittest.TestCase):
             'i2c': [{'device': '/dev/i2c-1', 'bus': 1}]
         }
         self.save('product.json', self.data)
-        self.save('sources/board/board.json', {'schema_version': 1, 'id': 'fixture-board', 'profiles': {'os': 'os.json'}})
-        self.save('sources/board/os.json', self.profile)
-        (self.root / 'sources/tools').mkdir(parents=True)
-        self.save('sources/app/main.py', "import os,json\nprint(json.dumps({k:v for k,v in os.environ.items() if k.startswith('COMPOSE_TEST_')}))\n")
-        self.save('sources/app/requirements.txt', '')
-        self.save('sources/app/.env', 'PRIVATE_MUST_NOT_BE_PACKAGED')
+        self.save('repos/board/board.json', {'schema_version': 1, 'id': 'fixture-board', 'profiles': {'os': 'os.json'}})
+        self.save('repos/board/os.json', self.profile)
+        (self.root / 'repos/tools').mkdir(parents=True)
+        self.save('repos/app/main.py', "import os,json\nprint(json.dumps({k:v for k,v in os.environ.items() if k.startswith('COMPOSE_TEST_')}))\n")
+        self.save('repos/app/requirements.txt', '')
+        self.save('repos/app/.env', 'PRIVATE_MUST_NOT_BE_PACKAGED')
         self.save('hardware/gpio.csv', 'name,chip,line,direction,debounce_us\nbutton,/dev/gpiochip0,2,input,1000\n')
         self.save('hardware/spi.csv', 'name,bus,chip_select,dev,mode,max_speed_hz\n')
         self.save('hardware/overrides.csv', 'table,name,field,value\ngpio,button,debounce_us,0\n')
@@ -89,13 +89,13 @@ class PythonCompositionTests(unittest.TestCase):
         self.assertEqual(canonical, (self.root / 'hardware/gpio.csv').read_bytes())
 
     def test_bad_python_or_escape_cannot_produce_a_target_package(self):
-        self.save('sources/app/main.py', 'this is not Python !!!')
+        self.save('repos/app/main.py', 'this is not Python !!!')
         with self.assertRaises(SyntaxError):
             package(Product(self.root), 'artifacts/bad')
         self.assertFalse((self.root / 'artifacts/bad').exists())
-        self.save('sources/app/main.py', 'pass\n')
+        self.save('repos/app/main.py', 'pass\n')
         with self.assertRaisesRegex(ValueError, 'generated child'):
-            package(Product(self.root), 'sources/app')
+            package(Product(self.root), 'repos/app')
         self.data['payload'][0]['include'] = ['../outside.py']
         self.save('product.json', self.data)
         with self.assertRaisesRegex(ValueError, 'escapes'):
@@ -129,19 +129,19 @@ class PythonCompositionTests(unittest.TestCase):
         self.assertFalse((output / 'stale-private-file').exists())
         clean(Product(self.root), 'artifacts/staging')
         self.assertFalse(output.exists())
-        self.assertTrue((self.root / 'sources/app/main.py').is_file())
+        self.assertTrue((self.root / 'repos/app/main.py').is_file())
         with self.assertRaisesRegex(ValueError, 'generated child'):
-            clean(Product(self.root), 'sources/app')
+            clean(Product(self.root), 'repos/app')
 
     @unittest.skipUnless(os.name == 'posix', 'POSIX symlink fixture')
     def test_generated_path_link_cannot_redirect_cleanup_to_application_sources(self):
         (self.root / 'artifacts').mkdir()
-        (self.root / 'artifacts/linked').symlink_to(self.root / 'sources/app', target_is_directory=True)
+        (self.root / 'artifacts/linked').symlink_to(self.root / 'repos/app', target_is_directory=True)
         with self.assertRaisesRegex(ValueError, 'link'):
             clean(Product(self.root), 'artifacts/linked')
         with self.assertRaisesRegex(ValueError, 'link'):
             package(Product(self.root), 'artifacts/linked/output', replace=True)
-        self.assertTrue((self.root / 'sources/app/main.py').is_file())
+        self.assertTrue((self.root / 'repos/app/main.py').is_file())
 
 
 if __name__ == '__main__':

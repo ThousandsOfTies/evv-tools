@@ -3,7 +3,7 @@
 The implementation lives in `components/`; Products keep only wiring, calibration,
 motion mappings and presentation. No framework or npm build is required.
 
-Run a Product-independent, two-controller example from the gar-tools root:
+Run a Product-independent, two-controller example from the evv-tools root:
 
 ```sh
 python web-simulator/serve.py --panel web-simulator/examples/pwm-parts --port 8766
@@ -57,10 +57,10 @@ checkouts resolve the common directory automatically; an installed Linux bridge
 uses a sibling `gar-components/` package, `/usr/local/share/gar/web-simulator/components`,
 or an explicit `GAR_WEB_COMPONENTS_DIR`.
 Runtime packages must include this directory. Product builds and VM archives must
-use the same pinned gar-tools checkout as the panel.
+use the same pinned evv-tools checkout as the panel.
 
 GarServoPet variants demonstrate thin compatibility re-exports with an HTML import
-map: Node resolves the real `sources/gar-tools` modules, while the browser maps
+map: Node resolves the real `repos/tools` modules, while the browser maps
 them to the common URL. Their four-servo demo and VM command mapping remain in
 the Product.
 

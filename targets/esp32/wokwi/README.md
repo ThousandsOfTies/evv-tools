@@ -9,7 +9,7 @@ neither application source nor built firmware.
 ## Ownership Model
 
 ```text
-gar-tools/
+evv-tools/
   targets/esp32/wokwi/m5stackc/      # template source of truth
 
 product workspace/

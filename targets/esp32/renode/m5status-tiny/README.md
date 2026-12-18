@@ -44,7 +44,7 @@ No downloaded ELF is stored in the repository.
 
 ## Run
 
-From the `gar-tools` repository root:
+From the `evv-tools` repository root:
 
 ```bash
 python3 targets/esp32/renode/m5status-tiny/run.py

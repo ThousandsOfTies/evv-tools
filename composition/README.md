@@ -1,6 +1,6 @@
 # Product composition
 
-A Product pins three independent repositories: application, gar-tools and board.
+A Product pins three independent repositories: application, evv-tools and board.
 Its `product.json` selects those inputs, an OS profile, hardware CSVs, application
 build/launch declarations and the runtime version. No board model, SDK layout,
 pin number or init-system rule is hard-coded in the Product hooks.

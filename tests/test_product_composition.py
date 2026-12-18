@@ -36,21 +36,21 @@ class CompositionTests(unittest.TestCase):
                                  "max_speed_hz": 40000000, "routing": {"sclk": 24, "mosi": 25, "cs": 27}}],
                         "preparation": {"kind": "luckfox-config-spi", "config_file": "/etc/luckfox-config.json"}}
         self.data = {"schema_version": 1, "id": "generic-product",
-                     "components": {"application": "sources/app", "tools": "sources/tools", "board": "sources/board"},
+                     "components": {"application": "repos/app", "tools": "repos/tools", "board": "repos/board"},
                      "board_profile": "os", "hardware": {"physical": "hardware/real", "simulation": "hardware/sim", "spi_miso": False},
                      "build": {"script": "build.sh", "directory": "build/target", "outputs": ["reader"]},
                      "launch": {"entrypoint": "run.cjs"}, "deployment": {"root": "/opt/generic-product", "user": "root"},
                      "payload": ["run.cjs"]}
-        self.save("sources/board/board.json", self.board)
-        self.save("sources/board/profiles/os.json", self.profile)
+        self.save("repos/board/board.json", self.board)
+        self.save("repos/board/profiles/os.json", self.profile)
         self.save("product.json", self.data)
-        self.save("sources/app/build.sh", "#!/bin/sh\nexit 0\n")
+        self.save("repos/app/build.sh", "#!/bin/sh\nexit 0\n")
         self.save("run.cjs", "// Unrelated application fixture\n")
         self.save("hardware/real/gpio.csv", "name,chip,line,direction,debounce_us\nknob,/dev/gpiochip0,3,input,1000\n")
         self.save("hardware/real/spi.csv", "name,bus,chip_select,dev,mode,max_speed_hz\nscreen,0,0,/dev/spidev0.0,0,8000000\n")
         for relative in ("targets/luckfox-rk3506/provisioning/buildroot-busybox/gar-app@.service",
                          "targets/raspberry-pi-5/provisioning/raspberry-pi-os-systemd/gar-app@.service", "composition/preflight.py"):
-            self.save("sources/tools/" + relative, (TOOLS / relative).read_text())
+            self.save("repos/tools/" + relative, (TOOLS / relative).read_text())
 
     def save(self, relative, value):
         path = self.root / relative
@@ -68,7 +68,7 @@ class CompositionTests(unittest.TestCase):
     def test_hardware_binding_is_checked_against_independent_board_resources(self):
         self.assertEqual(1, Product(self.root).describe()["validated"]["gpio_lines"])
         self.profile["gpio"][0]["lines"] = [100]
-        self.save("sources/board/profiles/os.json", self.profile)
+        self.save("repos/board/profiles/os.json", self.profile)
         with self.assertRaisesRegex(ValueError, "outside"):
             Product(self.root).validate()
 
@@ -76,7 +76,7 @@ class CompositionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "escapes"):
             inside(self.root, "../outside", exists=False)
         self.profile["spi"][0]["max_speed_hz"] = 1000000
-        self.save("sources/board/profiles/os.json", self.profile)
+        self.save("repos/board/profiles/os.json", self.profile)
         with self.assertRaisesRegex(ValueError, "speed"):
             Product(self.root).validate()
 
@@ -106,7 +106,7 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("--speed 8000000", configure_script(product))
         self.assertNotIn("generic-product", configure_script(product), "Board preparation must be application-neutral")
         self.profile["startup"] = {"init": "systemd", "after": "systemd-udev-trigger.service", "device_wait_seconds": 15}
-        self.save("sources/board/profiles/os.json", self.profile)
+        self.save("repos/board/profiles/os.json", self.profile)
         product = Product(self.root)
         name, service = render_service(product)
         self.assertEqual("generic-product.service", name)

@@ -63,7 +63,7 @@ runs without an `LD_PRELOAD` simulation branch.
 ## Direct launcher diagnostics
 
 The commands below bypass GAR orchestration. Use them only while developing the
-Luckfox runtime itself, from the `gar-tools` repository root.
+Luckfox runtime itself, from the `evv-tools` repository root.
 
 Build the SPI display provider used by the direct launcher:
 

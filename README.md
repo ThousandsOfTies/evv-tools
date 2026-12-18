@@ -1,4 +1,4 @@
-# gar-tools
+# evv-tools
 
 Gapless Agent Runtime（GAR）が利用する、target固有の定義とsimulation
 runtimeをまとめたリポジトリです。通常の操作入口はこのリポジトリ内の個別

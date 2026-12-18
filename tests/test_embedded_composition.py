@@ -27,20 +27,20 @@ class EmbeddedCompositionTests(unittest.TestCase):
         }
         self.data = {
             'schema_version': 1, 'id': 'fixture-product',
-            'components': {'application': 'sources/app', 'tools': 'sources/tools', 'board': 'sources/board'},
+            'components': {'application': 'repos/app', 'tools': 'repos/tools', 'board': 'repos/board'},
             'board_profile': 'arduino', 'hardware': {'binding': 'hardware/binding.json'},
             'application': {'label': 'Unrelated app "A"', 'heap_bytes': 24576},
             'build': {'backend': 'platformio', 'project': 'firmware', 'environment': 'device',
                       'sources': ['app.cpp'], 'includes': ['include']},
             'launch': {'entrypoint': 'firmware/main.cpp'}
         }
-        for path in ('sources/app/include', 'sources/tools', 'sources/board/include'):
+        for path in ('repos/app/include', 'repos/tools', 'repos/board/include'):
             (self.root / path).mkdir(parents=True)
-        for path in ('sources/app/app.cpp', 'sources/board/src/io.cpp', 'firmware/main.cpp', 'firmware/platformio.ini'):
+        for path in ('repos/app/app.cpp', 'repos/board/src/io.cpp', 'firmware/main.cpp', 'firmware/platformio.ini'):
             self.save(path, '// fixture\n')
         self.save('product.json', self.data)
-        self.save('sources/board/board.json', {'schema_version': 1, 'id': 'fixture', 'profiles': {'arduino': 'profile.json'}})
-        self.save('sources/board/profile.json', self.profile)
+        self.save('repos/board/board.json', {'schema_version': 1, 'id': 'fixture', 'profiles': {'arduino': 'profile.json'}})
+        self.save('repos/board/profile.json', self.profile)
         self.save('hardware/binding.json', {'schema_version': 1, 'display': 'screen', 'buttons': ['next', 'ok'], 'orientation': 'portrait'})
 
     def save(self, path, data):
@@ -72,7 +72,7 @@ class EmbeddedCompositionTests(unittest.TestCase):
         Product(self.root).prepare()
         self.profile['resources']['buttons']['next'] = 17
         self.profile['resources']['display']['width'] = 80
-        self.save('sources/board/profile.json', self.profile)
+        self.save('repos/board/profile.json', self.profile)
         output = Product(self.root).prepare()
         self.assertIn('next = 17', (output / 'gar_board_config.h').read_text())
         self.assertIn('width = 80', (output / 'gar_board_config.h').read_text())

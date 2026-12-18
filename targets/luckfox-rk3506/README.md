@@ -86,6 +86,6 @@ it is no longer running. Repeated stop is supported for a deployed app.
 This stops the application for the current boot; it does not disable boot
 startup or power off the Target.
 
-Update the Product-pinned gar-tools checkout and run `gar target prepare`
+Update the Product-pinned evv-tools checkout and run `gar target prepare`
 to install this helper before using stop. Rebuild artifacts after a recipe
 version change so later preflight/deploy/start checks see matching provenance.
